@@ -44,6 +44,7 @@ import com.ssccomeback.app.data.ExercisesData
 import com.ssccomeback.app.model.AppSettings
 import com.ssccomeback.app.model.ExerciseItem
 import com.ssccomeback.app.theme.AppColors
+import com.ssccomeback.app.ui.components.NeonGlassText
 import com.ssccomeback.app.theme.AppType
 import com.ssccomeback.app.ui.components.AnimatedExerciseCanvas
 import kotlinx.coroutines.delay
@@ -75,7 +76,7 @@ fun FitnessScreen(
             .verticalScroll(rememberScrollState())
             .padding(horizontal = 18.dp, vertical = 12.dp)
     ) {
-        Text("Fitness & Jawline", color = AppColors.TextPrimary, fontSize = 22.sp, fontWeight = FontWeight.Bold)
+        NeonGlassText("Fitness & Jawline", fontSize = 23.sp, glowColor = AppColors.CheckGreen)
         Text("No equipment • ${settings.completedWorkoutsToday.size} completed today", color = AppColors.TextMuted, fontSize = 12.sp)
         Spacer(Modifier.height(12.dp))
 
@@ -137,7 +138,8 @@ fun FitnessScreen(
         Dialog(onDismissRequest = { timerRunning = false; selected = null }) {
             Surface(
                 shape = RoundedCornerShape(22.dp),
-                color = AppColors.Card,
+                color = AppColors.CardSolid,
+                shadowElevation = 24.dp,
                 modifier = Modifier.fillMaxWidth().border(1.dp, AppColors.HairlineStrong, RoundedCornerShape(22.dp))
             ) {
                 Column(modifier = Modifier.verticalScroll(rememberScrollState()).padding(18.dp)) {
@@ -156,7 +158,7 @@ fun FitnessScreen(
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .background(Color.Black, RoundedCornerShape(14.dp))
+                            .background(Color(0xFF131D2E), RoundedCornerShape(14.dp))
                             .border(1.dp, if (timerRunning) AppColors.Red else AppColors.Hairline, RoundedCornerShape(14.dp))
                             .padding(12.dp),
                         horizontalArrangement = Arrangement.SpaceBetween,

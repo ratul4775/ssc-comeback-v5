@@ -71,6 +71,7 @@ import com.ssccomeback.app.model.StudyNote
 import com.ssccomeback.app.storage.OfflineStore
 import com.ssccomeback.app.theme.AppColors
 import com.ssccomeback.app.theme.AppType
+import com.ssccomeback.app.ui.components.NeonGlassText
 import java.io.File
 
 @OptIn(ExperimentalLayoutApi::class)
@@ -125,7 +126,7 @@ fun StudyScreen(
     Column(modifier = Modifier.fillMaxSize().background(Color.Transparent)) {
         // Header + Search
         Column(modifier = Modifier.padding(horizontal = 18.dp, vertical = 12.dp)) {
-            Text("Study Syllabus", color = AppColors.TextPrimary, fontSize = 22.sp, fontWeight = FontWeight.Bold)
+            NeonGlassText("Study Syllabus", fontSize = 23.sp, glowColor = AppColors.Cyan)
             Text(
                 text = "All ${SscData.subjects.size} subjects • ${SscData.subjects.sumOf { it.chapters.size }} total chapters",
                 color = AppColors.TextMuted,
@@ -163,14 +164,14 @@ fun StudyScreen(
                 val active = sub.id == selectedSubject.id
                 Box(
                     modifier = Modifier
-                        .background(if (active) AppColors.White else AppColors.Card, RoundedCornerShape(999.dp))
-                        .border(1.dp, if (active) AppColors.White else AppColors.Hairline, RoundedCornerShape(999.dp))
+                        .background(if (active) AppColors.Cyan else AppColors.Card, RoundedCornerShape(999.dp))
+                        .border(1.dp, if (active) AppColors.Cyan else AppColors.Hairline, RoundedCornerShape(999.dp))
                         .clickable { selectedSubject = sub }
                         .padding(horizontal = 14.dp, vertical = 7.dp)
                 ) {
                     Text(
                         text = sub.shortName,
-                        color = if (active) Color.Black else AppColors.TextSecondary,
+                        color = if (active) Color(0xFF04131D) else AppColors.TextSecondary,
                         fontSize = 12.5.sp,
                         fontWeight = if (active) FontWeight.SemiBold else FontWeight.Normal
                     )
@@ -229,7 +230,7 @@ fun StudyScreen(
                         Box(
                             modifier = Modifier
                                 .size(36.dp)
-                                .background(Color.Black, RoundedCornerShape(10.dp))
+                                .background(Color(0xFF101929), RoundedCornerShape(10.dp))
                                 .border(1.dp, AppColors.HairlineStrong, RoundedCornerShape(10.dp)),
                             contentAlignment = Alignment.Center
                         ) {
@@ -278,8 +279,8 @@ fun StudyScreen(
                             }
                             Row(
                                 modifier = Modifier
-                                    .background(if (done) AppColors.White else Color.Black, RoundedCornerShape(10.dp))
-                                    .border(1.dp, if (done) AppColors.White else AppColors.Hairline, RoundedCornerShape(10.dp))
+                                    .background(if (done) AppColors.CheckGreenSoft else Color(0xFF101929), RoundedCornerShape(10.dp))
+                                    .border(1.dp, if (done) AppColors.CheckGreen else AppColors.Hairline, RoundedCornerShape(10.dp))
                                     .clickable {
                                         val updated = when (st) {
                                             StageKey.BASIC -> cp.copy(basic = !cp.basic)
@@ -295,13 +296,13 @@ fun StudyScreen(
                                 Icon(
                                     if (done) Icons.Default.CheckCircle else Icons.Default.RadioButtonUnchecked,
                                     contentDescription = null,
-                                    tint = if (done) Color.Black else AppColors.TextMuted,
+                                    tint = if (done) AppColors.CheckGreen else AppColors.TextMuted,
                                     modifier = Modifier.size(14.dp)
                                 )
                                 Spacer(Modifier.width(5.dp))
                                 Text(
                                     text = st.shortLabel,
-                                    color = if (done) Color.Black else AppColors.TextSecondary,
+                                    color = if (done) AppColors.CheckGreen else AppColors.TextSecondary,
                                     fontSize = 11.5.sp,
                                     fontWeight = FontWeight.Medium
                                 )
@@ -320,7 +321,8 @@ fun StudyScreen(
                                 capturedImagePaths = emptyList()
                                 quickMinutes = settings.quickRevisionMinutes
                             },
-                            colors = ButtonDefaults.buttonColors(containerColor = AppColors.White, contentColor = Color.Black),
+                            colors = ButtonDefaults.buttonColors(containerColor = AppColors.CyanSoft, contentColor = AppColors.Cyan),
+                            border = androidx.compose.foundation.BorderStroke(1.dp, AppColors.Cyan.copy(alpha = 0.55f)),
                             shape = RoundedCornerShape(12.dp),
                             modifier = Modifier.weight(1.4f)
                         ) {
@@ -364,7 +366,8 @@ fun StudyScreen(
         Dialog(onDismissRequest = { activeChapter = null }) {
             Surface(
                 shape = RoundedCornerShape(22.dp),
-                color = AppColors.Card,
+                color = AppColors.CardSolid,
+                shadowElevation = 24.dp,
                 modifier = Modifier.fillMaxWidth().border(1.dp, AppColors.HairlineStrong, RoundedCornerShape(22.dp))
             ) {
                 Column(modifier = Modifier.verticalScroll(rememberScrollState()).padding(18.dp)) {
@@ -373,7 +376,7 @@ fun StudyScreen(
                         horizontalArrangement = Arrangement.SpaceBetween,
                         verticalAlignment = Alignment.CenterVertically
                     ) {
-                        Text("Add Blurting Note", color = AppColors.TextPrimary, fontSize = 17.sp, fontWeight = FontWeight.Bold)
+                        NeonGlassText("Add Blurting Note", fontSize = 18.sp, glowColor = AppColors.Cyan, blurRadius = 14f)
                         IconButton(onClick = { activeChapter = null }) {
                             Icon(Icons.Default.Close, contentDescription = null, tint = AppColors.TextPrimary)
                         }
@@ -388,8 +391,12 @@ fun StudyScreen(
                         singleLine = true,
                         modifier = Modifier.fillMaxWidth(),
                         colors = OutlinedTextFieldDefaults.colors(
-                            focusedBorderColor = AppColors.White,
+                            focusedBorderColor = AppColors.Cyan,
                             unfocusedBorderColor = AppColors.Hairline,
+                            focusedContainerColor = Color(0xFF131D2E),
+                            unfocusedContainerColor = Color(0xFF101827),
+                            focusedLabelColor = AppColors.Cyan,
+                            unfocusedLabelColor = AppColors.TextMuted,
                             focusedTextColor = AppColors.TextPrimary,
                             unfocusedTextColor = AppColors.TextPrimary
                         )
@@ -402,8 +409,12 @@ fun StudyScreen(
                         minLines = 2,
                         modifier = Modifier.fillMaxWidth(),
                         colors = OutlinedTextFieldDefaults.colors(
-                            focusedBorderColor = AppColors.White,
+                            focusedBorderColor = AppColors.Cyan,
                             unfocusedBorderColor = AppColors.Hairline,
+                            focusedContainerColor = Color(0xFF131D2E),
+                            unfocusedContainerColor = Color(0xFF101827),
+                            focusedLabelColor = AppColors.Cyan,
+                            unfocusedLabelColor = AppColors.TextMuted,
                             focusedTextColor = AppColors.TextPrimary,
                             unfocusedTextColor = AppColors.TextPrimary
                         )
@@ -418,6 +429,10 @@ fun StudyScreen(
                         colors = OutlinedTextFieldDefaults.colors(
                             focusedBorderColor = AppColors.Red,
                             unfocusedBorderColor = AppColors.Hairline,
+                            focusedContainerColor = Color(0xFF131D2E),
+                            unfocusedContainerColor = Color(0xFF101827),
+                            focusedLabelColor = AppColors.Red,
+                            unfocusedLabelColor = AppColors.TextMuted,
                             focusedTextColor = AppColors.TextPrimary,
                             unfocusedTextColor = AppColors.TextPrimary
                         )
@@ -427,7 +442,7 @@ fun StudyScreen(
                         Box(
                             modifier = Modifier
                                 .weight(1f)
-                                .background(Color.Black, RoundedCornerShape(12.dp))
+                                .background(Color(0xFF162235), RoundedCornerShape(12.dp))
                                 .border(1.dp, AppColors.HairlineStrong, RoundedCornerShape(12.dp))
                                 .clickable {
                                     val temp = File(context.cacheDir, "note_${System.currentTimeMillis()}.jpg")
@@ -447,7 +462,7 @@ fun StudyScreen(
                         Box(
                             modifier = Modifier
                                 .weight(1f)
-                                .background(Color.Black, RoundedCornerShape(12.dp))
+                                .background(Color(0xFF162235), RoundedCornerShape(12.dp))
                                 .border(1.dp, AppColors.HairlineStrong, RoundedCornerShape(12.dp))
                                 .clickable { galleryLauncher.launch("image/*") }
                                 .padding(vertical = 10.dp),
@@ -513,7 +528,7 @@ fun StudyScreen(
                             Box(
                                 modifier = Modifier
                                     .weight(1f)
-                                    .background(if (sel) AppColors.Red else Color.Black, RoundedCornerShape(8.dp))
+                                    .background(if (sel) AppColors.Red else Color(0xFF162235), RoundedCornerShape(8.dp))
                                     .border(1.dp, if (sel) AppColors.Red else AppColors.Hairline, RoundedCornerShape(8.dp))
                                     .clickable { quickMinutes = m }
                                     .padding(vertical = 7.dp),
@@ -548,7 +563,7 @@ fun StudyScreen(
                             Toast.makeText(context, "Saved! ${quickMinutes}m & 1-3-7-14-30d adaptive alarms active.", Toast.LENGTH_LONG).show()
                             activeChapter = null
                         },
-                        colors = ButtonDefaults.buttonColors(containerColor = AppColors.White, contentColor = Color.Black),
+                        colors = ButtonDefaults.buttonColors(containerColor = AppColors.Cyan, contentColor = Color(0xFF04131D)),
                         shape = RoundedCornerShape(12.dp),
                         modifier = Modifier.fillMaxWidth()
                     ) {

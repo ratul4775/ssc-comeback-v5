@@ -57,6 +57,7 @@ import androidx.compose.ui.unit.sp
 import com.ssccomeback.app.alarm.NotificationHelper
 import com.ssccomeback.app.model.RevisionTask
 import com.ssccomeback.app.theme.AppColors
+import com.ssccomeback.app.ui.components.NeonGlassText
 import com.ssccomeback.app.theme.AppType
 import com.ssccomeback.app.ui.components.GlassCard
 import com.ssccomeback.app.ui.components.PdfViewerDialog
@@ -120,7 +121,7 @@ fun RevisionScreen(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Column(modifier = Modifier.weight(1f)) {
-                    Text("Revision Queue", color = AppColors.TextPrimary, fontSize = 22.sp, fontWeight = FontWeight.Bold)
+                    NeonGlassText("Revision Queue", fontSize = 23.sp, glowColor = AppColors.Cyan)
                     Text("Adaptive 1-3-7-14-30 • Multi-photo & PDF ready", color = AppColors.TextMuted, fontSize = 11.5.sp)
                 }
                 Box(

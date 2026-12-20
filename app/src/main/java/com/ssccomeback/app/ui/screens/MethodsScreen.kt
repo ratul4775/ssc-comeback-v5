@@ -47,6 +47,7 @@ import androidx.compose.ui.window.Dialog
 import com.ssccomeback.app.data.StudyMethodsData
 import com.ssccomeback.app.model.StudyMethod
 import com.ssccomeback.app.theme.AppColors
+import com.ssccomeback.app.ui.components.NeonGlassText
 import com.ssccomeback.app.theme.AppType
 import com.ssccomeback.app.ui.components.AnimatedBoyCanvas
 import kotlinx.coroutines.delay
@@ -87,7 +88,7 @@ fun MethodsScreen(
             .verticalScroll(rememberScrollState())
             .padding(horizontal = 18.dp, vertical = 12.dp)
     ) {
-        Text("Study Methods", color = AppColors.TextPrimary, fontSize = 22.sp, fontWeight = FontWeight.Bold)
+        NeonGlassText("Study Methods", fontSize = 23.sp, glowColor = AppColors.Violet)
         Text("Japanese, Chinese & Global techniques", color = AppColors.TextMuted, fontSize = 12.sp)
         Spacer(Modifier.height(12.dp))
 
@@ -212,7 +213,8 @@ fun MethodsScreen(
         Dialog(onDismissRequest = { selected = null }) {
             Surface(
                 shape = RoundedCornerShape(22.dp),
-                color = AppColors.Card,
+                color = AppColors.CardSolid,
+                shadowElevation = 24.dp,
                 modifier = Modifier.fillMaxWidth().border(1.dp, AppColors.HairlineStrong, RoundedCornerShape(22.dp))
             ) {
                 Column(modifier = Modifier.verticalScroll(rememberScrollState()).padding(18.dp)) {
@@ -244,7 +246,7 @@ fun MethodsScreen(
                         text = "SSC Tip: ${method.sscTip}",
                         color = AppColors.TextPrimary,
                         fontSize = 12.5.sp,
-                        modifier = Modifier.fillMaxWidth().background(Color.Black, RoundedCornerShape(12.dp)).border(1.dp, AppColors.Hairline, RoundedCornerShape(12.dp)).padding(11.dp)
+                        modifier = Modifier.fillMaxWidth().background(Color(0xFF131D2E), RoundedCornerShape(12.dp)).border(1.dp, AppColors.Hairline, RoundedCornerShape(12.dp)).padding(11.dp)
                     )
                     Spacer(Modifier.height(12.dp))
                     Button(

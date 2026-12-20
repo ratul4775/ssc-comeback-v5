@@ -42,6 +42,7 @@ import androidx.compose.ui.unit.sp
 import com.ssccomeback.app.alarm.NotificationHelper
 import com.ssccomeback.app.model.AppSettings
 import com.ssccomeback.app.theme.AppColors
+import com.ssccomeback.app.ui.components.NeonGlassText
 import com.ssccomeback.app.theme.AppType
 
 @Composable
@@ -77,7 +78,7 @@ fun SettingsScreen(
             IconButton(onClick = onBack) {
                 Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back", tint = AppColors.TextPrimary)
             }
-            Text("Settings", color = AppColors.TextPrimary, fontSize = 22.sp, fontWeight = FontWeight.Bold)
+            NeonGlassText("Settings", fontSize = 23.sp, glowColor = AppColors.Cyan)
         }
         Spacer(Modifier.height(10.dp))
 

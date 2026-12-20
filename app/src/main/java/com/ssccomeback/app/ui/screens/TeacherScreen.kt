@@ -73,6 +73,7 @@ import com.ssccomeback.app.model.StudySession
 import com.ssccomeback.app.model.TestPaperAsset
 import com.ssccomeback.app.storage.OfflineStore
 import com.ssccomeback.app.theme.AppColors
+import com.ssccomeback.app.ui.components.NeonGlassText
 import com.ssccomeback.app.theme.AppType
 import kotlinx.coroutines.delay
 
@@ -211,7 +212,7 @@ fun TeacherScreen(
                 }
                 Spacer(Modifier.width(12.dp))
                 Column {
-                    Text("Teacher's War Room", color = AppColors.TextPrimary, fontSize = 20.sp, fontWeight = FontWeight.Bold)
+                    NeonGlassText("Teacher's War Room", fontSize = 21.sp, glowColor = AppColors.Cyan)
                     Text("Strict GPA 5.00 Coach • Mock Tracker • Exam Sim", color = AppColors.TextMuted, fontSize = 11.5.sp)
                 }
             }

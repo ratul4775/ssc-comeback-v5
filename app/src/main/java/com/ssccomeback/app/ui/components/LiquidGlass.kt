@@ -10,7 +10,13 @@ import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.graphics.Shadow
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.TextUnit
+import androidx.compose.ui.unit.sp
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
@@ -19,6 +25,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.ssccomeback.app.theme.AppColors
+import com.ssccomeback.app.theme.AppType
 
 /**
  * Full-screen deep Obsidian Aurora canvas that gives translucent Liquid Glass
@@ -103,4 +110,36 @@ fun GlassCard(
     val clickMod = if (onClick != null) baseMod.clickable(onClick = onClick) else baseMod
 
     Column(modifier = clickMod.padding(padding), content = content)
+}
+
+/**
+ * Neon Liquid Glass text with subtle glowing aura and crisp SansSerif tracking.
+ */
+@Composable
+fun NeonGlassText(
+    text: String,
+    modifier: Modifier = Modifier,
+    color: Color = AppColors.TextPrimary,
+    glowColor: Color = AppColors.Cyan,
+    fontSize: TextUnit = 22.sp,
+    fontWeight: FontWeight = FontWeight.ExtraBold,
+    letterSpacing: TextUnit = 0.6.sp,
+    blurRadius: Float = 18f
+) {
+    Text(
+        text = text,
+        modifier = modifier,
+        style = TextStyle(
+            fontFamily = AppType.Display,
+            fontWeight = fontWeight,
+            fontSize = fontSize,
+            letterSpacing = letterSpacing,
+            color = color,
+            shadow = Shadow(
+                color = glowColor.copy(alpha = 0.68f),
+                offset = Offset(0f, 0f),
+                blurRadius = blurRadius
+            )
+        )
+    )
 }

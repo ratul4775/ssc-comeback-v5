@@ -4,7 +4,9 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Typography
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Shadow
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
@@ -25,10 +27,10 @@ object AppColors {
     val AuroraIndigo = Color(0xFF1A1438)
     val AuroraEmerald = Color(0xFF0B2E28)
 
-    val NavBar = Color(0xCC0A0F1A)
+    val NavBar = Color(0xED080D17)        // Frosted dark obsidian nav bar
     val Card = Color(0x1CFFFFFF)          // Translucent liquid glass surface
     val CardElevated = Color(0x28FFFFFF)  // Elevated frosted glass
-    val CardSolid = Color(0xFF0F1522)     // For dialogs / high-contrast sheets
+    val CardSolid = Color(0xF50B111E)     // Opaque frosted glass for dialogs & sheets
     val Hairline = Color(0x2BFFFFFF)      // Subtle specular glass border
     val HairlineStrong = Color(0x4DFFFFFF)
 
@@ -52,29 +54,56 @@ object AppColors {
 
 object AppType {
     val Mono = FontFamily.Monospace
-    val Sans = FontFamily.Default
+    val Sans = FontFamily.SansSerif
+    val Display = FontFamily.SansSerif
+
+    val CyanGlow = Shadow(
+        color = Color(0xAA38BDF8),
+        offset = Offset(0f, 0f),
+        blurRadius = 18f
+    )
+    val EmeraldGlow = Shadow(
+        color = Color(0xAA10B981),
+        offset = Offset(0f, 0f),
+        blurRadius = 16f
+    )
+    val RedGlow = Shadow(
+        color = Color(0xAAFF4557),
+        offset = Offset(0f, 0f),
+        blurRadius = 16f
+    )
+    val SubtleGlassGlow = Shadow(
+        color = Color(0x6638BDF8),
+        offset = Offset(0f, 0f),
+        blurRadius = 10f
+    )
 }
 
 private val AppTypography = Typography(
     headlineMedium = TextStyle(
-        fontFamily = AppType.Sans,
-        fontWeight = FontWeight.Bold,
+        fontFamily = AppType.Display,
+        fontWeight = FontWeight.ExtraBold,
         fontSize = 24.sp,
         lineHeight = 30.sp,
-        color = AppColors.TextPrimary
+        letterSpacing = 0.6.sp,
+        color = AppColors.TextPrimary,
+        shadow = AppType.CyanGlow
     ),
     titleLarge = TextStyle(
-        fontFamily = AppType.Sans,
-        fontWeight = FontWeight.SemiBold,
+        fontFamily = AppType.Display,
+        fontWeight = FontWeight.Bold,
         fontSize = 18.sp,
         lineHeight = 24.sp,
-        color = AppColors.TextPrimary
+        letterSpacing = 0.45.sp,
+        color = AppColors.TextPrimary,
+        shadow = AppType.SubtleGlassGlow
     ),
     titleMedium = TextStyle(
         fontFamily = AppType.Sans,
         fontWeight = FontWeight.SemiBold,
         fontSize = 15.sp,
         lineHeight = 21.sp,
+        letterSpacing = 0.25.sp,
         color = AppColors.TextPrimary
     ),
     bodyMedium = TextStyle(
@@ -82,6 +111,7 @@ private val AppTypography = Typography(
         fontWeight = FontWeight.Normal,
         fontSize = 13.5.sp,
         lineHeight = 20.sp,
+        letterSpacing = 0.15.sp,
         color = AppColors.TextSecondary
     ),
     labelMedium = TextStyle(
@@ -89,6 +119,7 @@ private val AppTypography = Typography(
         fontWeight = FontWeight.Medium,
         fontSize = 12.sp,
         lineHeight = 16.sp,
+        letterSpacing = 0.4.sp,
         color = AppColors.TextMuted
     )
 )

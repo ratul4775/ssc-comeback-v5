@@ -639,7 +639,7 @@ private fun AddRoutineDialog(onDismiss: () -> Unit, onSave: (RoutineBlock) -> Un
 
     AlertDialog(
         onDismissRequest = onDismiss,
-        containerColor = AppColors.Card,
+        containerColor = AppColors.CardSolid,
         title = { Text("New Routine Block", color = AppColors.TextPrimary, fontWeight = FontWeight.Bold) },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.verticalScroll(rememberScrollState())) {
@@ -662,7 +662,7 @@ private fun AddRoutineDialog(onDismiss: () -> Unit, onSave: (RoutineBlock) -> Un
                         val active = tag == s
                         Box(
                             modifier = Modifier
-                                .background(if (active) AppColors.Red else Color.Black, RoundedCornerShape(8.dp))
+                                .background(if (active) AppColors.Red else Color(0xFF162235), RoundedCornerShape(8.dp))
                                 .border(1.dp, if (active) AppColors.Red else AppColors.Hairline, RoundedCornerShape(8.dp))
                                 .clickable { tag = s }
                                 .padding(horizontal = 8.dp, vertical = 4.dp)
@@ -700,7 +700,7 @@ private fun AddRoutineDialog(onDismiss: () -> Unit, onSave: (RoutineBlock) -> Un
                         Box(
                             modifier = Modifier
                                 .size(30.dp)
-                                .background(if (active) AppColors.Red else Color.Black, CircleShape)
+                                .background(if (active) AppColors.Red else Color(0xFF162235), CircleShape)
                                 .border(1.dp, if (active) AppColors.Red else AppColors.Hairline, CircleShape)
                                 .clickable {
                                     days = if (active && days.size > 1) days - iso else days + iso
@@ -766,14 +766,14 @@ private fun AddStudyAlarmDialog(onDismiss: () -> Unit, onSave: (StudyAlarm) -> U
 
     AlertDialog(
         onDismissRequest = onDismiss,
-        containerColor = AppColors.Card,
+        containerColor = AppColors.CardSolid,
         title = { Text("New Study Alarm", color = AppColors.TextPrimary, fontWeight = FontWeight.Bold) },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 Box(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .background(Color.Black, RoundedCornerShape(14.dp))
+                        .background(Color(0xFF131D2E), RoundedCornerShape(14.dp))
                         .border(1.dp, AppColors.Hairline, RoundedCornerShape(14.dp))
                         .clickable {
                             TimePickerDialog(context, { _, h, m -> hour = h; minute = m }, hour, minute, true).show()
@@ -813,7 +813,7 @@ private fun AddStudyAlarmDialog(onDismiss: () -> Unit, onSave: (StudyAlarm) -> U
                         Box(
                             modifier = Modifier
                                 .size(30.dp)
-                                .background(if (active) AppColors.Red else Color.Black, CircleShape)
+                                .background(if (active) AppColors.Red else Color(0xFF162235), CircleShape)
                                 .border(1.dp, if (active) AppColors.Red else AppColors.Hairline, CircleShape)
                                 .clickable {
                                     days = if (active) days - iso else days + iso
@@ -832,7 +832,7 @@ private fun AddStudyAlarmDialog(onDismiss: () -> Unit, onSave: (StudyAlarm) -> U
                         Box(
                             modifier = Modifier
                                 .weight(1f)
-                                .background(if (active) AppColors.RedSoft else Color.Black, RoundedCornerShape(8.dp))
+                                .background(if (active) AppColors.RedSoft else Color(0xFF162235), RoundedCornerShape(8.dp))
                                 .border(1.dp, if (active) AppColors.Red else AppColors.Hairline, RoundedCornerShape(8.dp))
                                 .clickable { focusMin = m }
                                 .padding(vertical = 7.dp),

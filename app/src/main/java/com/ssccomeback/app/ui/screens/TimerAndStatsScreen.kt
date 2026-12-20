@@ -648,7 +648,7 @@ private fun AddMistakeDialog(onDismiss: () -> Unit, onSave: (MistakeItem) -> Uni
 
     AlertDialog(
         onDismissRequest = onDismiss,
-        containerColor = AppColors.Card,
+        containerColor = AppColors.CardSolid,
         title = { Text("Log Mistake / Weak Point", color = AppColors.TextPrimary, fontWeight = FontWeight.Bold) },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -657,7 +657,7 @@ private fun AddMistakeDialog(onDismiss: () -> Unit, onSave: (MistakeItem) -> Uni
                         val active = subj == s.shortName
                         Box(
                             modifier = Modifier
-                                .background(if (active) AppColors.Red else Color.Black, RoundedCornerShape(8.dp))
+                                .background(if (active) AppColors.Red else Color(0xFF162235), RoundedCornerShape(8.dp))
                                 .border(1.dp, if (active) AppColors.Red else AppColors.Hairline, RoundedCornerShape(8.dp))
                                 .clickable { subj = s.shortName }
                                 .padding(horizontal = 8.dp, vertical = 4.dp)

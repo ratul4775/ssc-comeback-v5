@@ -61,6 +61,7 @@ import com.ssccomeback.app.data.SscData
 import com.ssccomeback.app.model.AppSettings
 import com.ssccomeback.app.model.StudySession
 import com.ssccomeback.app.theme.AppColors
+import com.ssccomeback.app.ui.components.NeonGlassText
 import com.ssccomeback.app.theme.AppType
 import com.ssccomeback.app.ui.components.ForestTreeCanvas
 import com.ssccomeback.app.ui.components.GlassCard
@@ -162,7 +163,7 @@ fun ForestAndRitualsScreen(
             verticalAlignment = Alignment.CenterVertically
         ) {
             Column {
-                Text("Focus Forest & Rituals", color = AppColors.TextPrimary, fontSize = 22.sp, fontWeight = FontWeight.Bold)
+                NeonGlassText("Focus Forest & Rituals", fontSize = 23.sp, glowColor = AppColors.CheckGreen)
                 Text("Forest-style focus tree + Fabulous daily habits (Free)", color = AppColors.TextMuted, fontSize = 11.5.sp)
             }
             Box(
