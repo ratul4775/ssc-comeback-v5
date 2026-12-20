@@ -116,7 +116,6 @@ jobs:
             echo "::error::zipalign or apksigner missing in $ANDROID_HOME/build-tools!"
             exit 1
           fi
-          chmod +x "$ZIPALIGN" "$APKSIGNER"
 
           # Use GitHub Secrets when all 4 are configured; otherwise generate PKCS12 keystore (min 6-char password)
           if [ -n "$KEYSTORE_BASE64" ] && [ -n "$KEYSTORE_PASSWORD" ] && [ -n "$KEY_ALIAS" ] && [ -n "$KEY_PASSWORD" ]; then
